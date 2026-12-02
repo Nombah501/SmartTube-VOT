@@ -3,7 +3,33 @@
 This fork tracks upstream master. Strategy: **merge, never rebase** (rebase
 would force-push and re-conflict the same files every time).
 
-## Current sync target (2026-11-22)
+## Current sync target (2026-12-02)
+
+- Upstream master: `674aca9b36b4c58aa29d68006d00d98122a9120f`
+  (32.87 / 2477; 19 incoming commits). Fork source: 32.88 / 2478.
+  `update.json` still announces the published 32.83 / 2473 APKs.
+- MediaServiceCore: `04c8dff1c433a31590953d3e667ab62cb978bb84`;
+  both SharedModules: `3ba376dd50714984705314680d9a28a24c06a96d`
+  (atomic preference-file writes; storage format unchanged).
+- Upstream adds SABR live-head/prefetch and protocol error handling, checks
+  unthrown engine errors on each tickle, treats errors within 3 s of a
+  regular video's end as play end, and switches client on PoToken errors only
+  after 58 s of playback. Conflict in `ErrorFixerController`: kept upstream's
+  conditional client switch together with the fork's `restartEngine = false`,
+  so PoToken recovery still reloads the same video without releasing the
+  engine and VOT keeps manual enablement. `build.gradle` conflict resolved to
+  32.88 / 2478. PlayerTweaksData and slots 61/62 are untouched.
+- Verification: JDK 17 common tests (40, zero failures/errors/skips, including
+  the PoToken VOT regression) and debug APK assembly succeeded; all 14 release
+  verifier tests passed.
+- Isolated Android 34: arm64 debug APK upgraded over the installed build
+  (2450 → 2478) with data retained; public video `jNQXAC9IVRw` reached
+  STATE_READY and rendered, ended, autoplay advanced to the next video
+  (STATE_READY again) without crash; the VOT button was shown in controls.
+  Translated audio, forced PoToken/tickle recovery, SABR live, Shorts and
+  physical TV were not verified.
+
+## Previous sync target (2026-11-22)
 
 - Upstream master: `a0c319a88cc7ac65749dd353c404e4aa3fddb9bc`
   (32.82 / 2472; 53 incoming commits). Fork source: 32.83 / 2473.
