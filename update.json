@@ -5,6 +5,19 @@
         "downloadUrlList_x86": ["https://github.com/Nombah501/SmartTube-VOT/releases/latest/download/SmartTube_stable_x86.apk"],
         "downloadUrlList": ["https://github.com/Nombah501/SmartTube-VOT/releases/latest/download/SmartTube_stable_universal.apk"]
     },
+    "32.88": {
+        "versionCode": 2478,
+        "changelog": [
+            "Merged upstream SmartTube 32.87: SABR live-head, protocol error handling and end-of-video fixes.",
+            "Settings are written atomically and survive power loss.",
+            "SABR PoToken recovery still keeps manual voice translation enabled."
+        ],
+        "changelog_ru": [
+            "Синхронизация с оригинальным SmartTube 32.87: SABR live-head, обработка ошибок протокола и исправления конца видео.",
+            "Настройки записываются атомарно и не теряются при отключении питания.",
+            "При восстановлении после ошибки SABR PoToken ручное включение закадрового перевода сохраняется."
+        ]
+    },
     "32.83": {
         "versionCode": 2473,
         "changelog": [

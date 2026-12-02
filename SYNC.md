@@ -7,7 +7,7 @@ would force-push and re-conflict the same files every time).
 
 - Upstream master: `674aca9b36b4c58aa29d68006d00d98122a9120f`
   (32.87 / 2477; 19 incoming commits). Fork source: 32.88 / 2478.
-  `update.json` still announces the published 32.83 / 2473 APKs.
+  `update.json` announces the published 32.88 / 2478 APKs.
 - MediaServiceCore: `04c8dff1c433a31590953d3e667ab62cb978bb84`;
   both SharedModules: `3ba376dd50714984705314680d9a28a24c06a96d`
   (atomic preference-file writes; storage format unchanged).
@@ -28,6 +28,20 @@ would force-push and re-conflict the same files every time).
   (STATE_READY again) without crash; the VOT button was shown in controls.
   Translated audio, forced PoToken/tickle recovery, SABR live, Shorts and
   physical TV were not verified.
+
+### Release 32.88 verification
+
+- Annotated `v32.88` points to `0986a3512a244aa395c46a70ad1f852326f4b10c`.
+  Release workflow `46779639889` succeeded. All four downloaded APKs passed
+  `sha256sum -c`, `verify_release.py artifacts` and `gh attestation verify`;
+  the signer matches 32.83 (`6de96565…7b8`).
+- Fire TV AFTMM (API 25): signed ARMv7 upgrade from 32.83 without clearing
+  data; Home with the signed-in account loaded and feed playback rendered
+  moving video. Translated audio was not checked automatically. The user
+  accepted the candidate before publication.
+- Published the draft as Latest without rebuilding. `verify_release.py
+  manifest` downloaded all four public URLs: 32.88 / 2478, hashes identical
+  to the accepted candidate's SHA256SUMS.
 
 ## Previous sync target (2026-11-22)
 
